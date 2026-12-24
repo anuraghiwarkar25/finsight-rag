@@ -1,29 +1,51 @@
 import ollama
 from qdrant_client import QdrantClient
+from qdrant_client.models import FieldCondition, Filter, MatchValue
 
 def embed(text):
     result = ollama.embed(model="nomic-embed-text", input=text)
     return result["embeddings"][0]
 
+COMPANIES = ["Apple", "Microsoft", "Tesla"]
+
+def find_company(question):
+    for company in COMPANIES:
+        if company.lower() in question.lower():
+            return company
+    return None
+
 client = QdrantClient(path="qdrant_data")
-question = input("Ask your Question: ")
+question = input("Question: ")
+
+company = find_company(question)
+if company is None:
+    print("Which company? Apple, Microsoft or Tesla.")
+    client.close()
+    exit()
 
 # 1. Retrieval: sabse milte-julte 3 chunks lao
 hits = client.query_points(
     "reports",
     query=embed("search_query: " + question),
+    query_filter=Filter(
+        must=[FieldCondition(key="company", match=MatchValue(value=company))]
+    ),
     limit=3,
 ).points
 
 for hit in hits:
-    print("Page", hit.payload["page"], "score", round(hit.score, 3))
+    print(hit.payload["company"], "page", hit.payload["page"], "score", round(hit.score, 3))
 
-context = "\n\n".join(hit.payload["text"] for hit in hits)
+context = "\n\n".join(
+    f"[Page {hit.payload['page']}]\n{hit.payload['text']}" for hit in hits
+)
 
 # 2. Augmented: chunks aur sawaal jodo
 prompt = f"""Answer using only the text below.
 If the answer is not there, say "I don't know".
 Always write the unit, for example "$500 million".
+Use actual reported numbers, not pro forma or "as if" numbers.
+End with the page you used, for example (Page 10).
 
 Text: {context}
 
@@ -38,8 +60,8 @@ answer = response["message"]["content"]
 print("Answer:", answer)
 
 if "i don't know" in answer.lower():
-    print("Source: didnt find any source, answer not found in PDF")
+    print("Source: none, answer not found in PDF")
 else:
-    print("Source: page", hits[0].payload["page"])
+    print("Source:", hits[0].payload["company"], "page", hits[0].payload["page"])
 
 client.close()
