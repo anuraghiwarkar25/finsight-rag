@@ -8,36 +8,41 @@ def embed(text):
 
 COMPANIES = ["Apple", "Microsoft", "Tesla"]
 
-def find_company(question):
+def find_companies(question):
+    found = []
     for company in COMPANIES:
         if company.lower() in question.lower():
-            return company
-    return None
+            found.append(company)
+    return found
 
 client = QdrantClient(path="qdrant_data")
 question = input("Question: ")
 
-company = find_company(question)
-if company is None:
+companies = find_companies(question)
+if not companies:
     print("Which company? Apple, Microsoft or Tesla.")
     client.close()
     exit()
 
+search_text = question.replace("revenue", "revenue (total net sales)")
 # 1. Retrieval: sabse milte-julte 3 chunks lao
-hits = client.query_points(
-    "reports",
-    query=embed("search_query: " + question),
-    query_filter=Filter(
-        must=[FieldCondition(key="company", match=MatchValue(value=company))]
-    ),
-    limit=3,
-).points
+hits = []
+for company in companies:
+    result = client.query_points(
+        "reports",
+        query=embed("search_query: " + search_text),
+        query_filter=Filter(
+            must=[FieldCondition(key="company", match=MatchValue(value=company))]
+        ),
+        limit=3,
+    )
+    hits.extend(result.points)
 
 for hit in hits:
     print(hit.payload["company"], "page", hit.payload["page"], "score", round(hit.score, 3))
 
 context = "\n\n".join(
-    f"[Page {hit.payload['page']}]\n{hit.payload['text']}" for hit in hits
+    f"[{hit.payload['company']}, Page {hit.payload['page']}]\n{hit.payload['text']}" for hit in hits
 )
 
 # 2. Augmented: chunks aur sawaal jodo
@@ -59,9 +64,6 @@ response = ollama.chat(
 answer = response["message"]["content"]
 print("Answer:", answer)
 
-if "i don't know" in answer.lower():
-    print("Source: none, answer not found in PDF")
-else:
-    print("Source:", hits[0].payload["company"], "page", hits[0].payload["page"])
+
 
 client.close()
