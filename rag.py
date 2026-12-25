@@ -1,8 +1,9 @@
 import ollama
+from pathlib import Path
 from qdrant_client import QdrantClient
 from qdrant_client.models import FieldCondition, Filter, MatchValue
 
-COMPANIES = ["Apple", "Microsoft", "Tesla"]
+COMPANIES = sorted({pdf.stem.split("_")[1] for pdf in Path("data").glob("*.pdf")})
 client = QdrantClient(path="qdrant_data")
 
 
@@ -42,7 +43,7 @@ def search(question, companies):
 def ask(question):
     companies = find_companies(question)
     if not companies:
-        return "Which company? Apple, Microsoft or Tesla."
+        return "Which company? " + ", ".join(COMPANIES)
 
     hits = search(question, companies)
     context = "\n\n".join(

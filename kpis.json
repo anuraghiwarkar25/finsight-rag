@@ -1,0 +1,8 @@
+{
+  "Revenue": {"Apple": 391035, "Microsoft": 245122, "Tesla": 97690},
+  "Net Income": {"Apple": 93736, "Microsoft": 88136, "Tesla": 7153},
+  "Operating Income": {"Apple": 123216, "Microsoft": 109433, "Tesla": 7076},
+  "Operating Cash Flow": {"Apple": 118254, "Microsoft": 118548, "Tesla": 14923},
+  "Total Assets": {"Apple": 364980, "Microsoft": 512163, "Tesla": 122070},
+  "Total Liabilities": {"Apple": 308030, "Microsoft": 243686, "Tesla": 48390}
+}

@@ -11,6 +11,9 @@ TESTS = [
     ("What was Microsoft's net income in 2024?", ["88,136", "88.1"]),
     ("How many cars did Apple sell in 2024?", ["don't know"]),
     ("What was the total revenue in 2024?", ["Which company"]),
+    ("How much did Apple spend on research and development in 2024?", ["31,370", "31.37", "31.4"]),
+    ("What were Tesla's total assets in 2024?", ["122,070", "122.07", "122.1"]),
+    ("What was Microsoft's operating income in 2024?", ["109,433", "109.4"]),
 ]
 
 passed = 0

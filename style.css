@@ -1,0 +1,22 @@
+
+/* Page ki khaali jagah kam karo */
+.block-container { padding-top: 2.5rem; max-width: 1400px; }
+h1 { font-size: 2rem !important; padding-bottom: 0 !important; }
+
+/* KPI card */
+.card {
+  background: #111827;
+  border: 1px solid #1f2a3d;
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin-bottom: 4px;
+}
+.card-title { color: #f3f4f6; font-size: 1rem; font-weight: 600; }
+.card-info { color: #94a3b8; font-size: 0.8rem; margin-bottom: 14px; }
+
+/* Card ke andar ek company */
+.row { display: flex; justify-content: space-between; margin-top: 12px; }
+.name { color: #cbd5e1; font-size: 0.9rem; }
+.value { color: #f3f4f6; font-weight: 600; font-variant-numeric: tabular-nums; }
+.track { background: #1f2a3d; border-radius: 4px; height: 6px; margin-top: 6px; }
+.bar { border-radius: 4px; height: 6px; }
