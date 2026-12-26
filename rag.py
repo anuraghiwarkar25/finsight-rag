@@ -1,10 +1,10 @@
-import ollama
 from pathlib import Path
+
+import ollama
 from qdrant_client import QdrantClient
 from qdrant_client.models import FieldCondition, Filter, MatchValue
 
-COMPANIES = sorted({pdf.stem.split("_")[1] for pdf in Path("data").glob("*.pdf")})
-client = QdrantClient(path="qdrant_data")
+client = QdrantClient(path="qdrant_data", force_disable_check_same_thread=True)
 
 
 def embed(text):
@@ -12,12 +12,13 @@ def embed(text):
     return result["embeddings"][0]
 
 
+# data folder ki PDFs se company ke naam nikalo
+def get_companies():
+    return sorted({pdf.stem.split("_")[1] for pdf in Path("data").glob("*_*.pdf")})
+
+
 def find_companies(question):
-    found = []
-    for company in COMPANIES:
-        if company.lower() in question.lower():
-            found.append(company)
-    return found
+    return [name for name in get_companies() if name.lower() in question.lower()]
 
 
 # Helper: sahi chunks lao
@@ -34,16 +35,20 @@ def search(question, companies):
             limit=8,
         )
         hits.extend(result.points)
+
     if "pro forma" not in question.lower():
         hits = [hit for hit in hits if "pro forma" not in hit.payload["text"].lower()]
     return hits
 
 
 # Sab jodo aur AI se jawab lo
-def ask(question):
+# open_company: page pe abhi kaunsi company khuli hai
+def ask(question, open_company=None):
     companies = find_companies(question)
+    if not companies and open_company in get_companies():
+        companies = [open_company]
     if not companies:
-        return "Which company? " + ", ".join(COMPANIES)
+        return "Which company? " + ", ".join(get_companies())
 
     hits = search(question, companies)
     context = "\n\n".join(

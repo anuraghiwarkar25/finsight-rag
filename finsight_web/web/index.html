@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FinSight</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+:root { --dark: #0c2f29; --green: #0b6a5d; --bar: #0f7d6d; --ink: #10241f; --soft: #435a53; --line: #e3ebe8; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: #eef3f1; color: var(--ink); font: 15px/1.5 Manrope, system-ui, sans-serif; }
+h1, h2, p { margin: 0; }
+h1 { font-size: 44px; line-height: 1.1; font-weight: 800; letter-spacing: -0.03em; }
+h2 { font-size: 18px; font-weight: 700; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid #58b8a6; outline-offset: 2px; }
+.wrap { max-width: 1400px; margin: 0 auto; padding: 0 32px; }
+.num { font-weight: 700; font-variant-numeric: tabular-nums; }
+.small { font-size: 13px; }
+.soft { color: var(--soft); }
+
+/* Upar ka hara hissa */
+header { background: var(--dark); color: #fff; padding: 18px 0 30px; }
+.nav, .hero, .tabs, .top-kpis { display: flex; flex-wrap: wrap; }
+.nav { align-items: center; gap: 12px 28px; margin-bottom: 26px; }
+.logo { font-size: 21px; font-weight: 800; letter-spacing: -0.02em; margin-right: auto; }
+.tabs { gap: 6px; }
+.tabs button { min-height: 44px; padding: 0 20px; border: 0; border-radius: 22px; background: transparent; color: #d3e5e0; font-weight: 600; }
+.tabs button[aria-pressed="true"] { background: #fff; color: var(--dark); font-weight: 700; }
+.hero { align-items: flex-end; justify-content: space-between; gap: 22px 48px; min-height: 76px; }
+.hero .light { color: #b9d3cc; }
+.top-kpis { gap: 18px 44px; }
+.top-kpis .label { color: #b9d3cc; }
+.top-kpis .num { font-size: 32px; line-height: 1.25; }
+
+/* Neeche ke cards */
+.layout { display: flex; flex-wrap: wrap; gap: 22px; padding-top: 26px; padding-bottom: 36px; }
+.main { flex: 999 1 600px; min-width: 0; }
+.side { flex: 1 1 340px; max-width: 100%; }
+.main, .side { display: flex; flex-direction: column; gap: 22px; }
+.card { background: #fff; border-radius: 16px; padding: 22px 26px; }
+.grid { display: grid; gap: 22px 48px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+.pair { display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); }
+.kpis { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px; }
+.kpis .num { font-size: 23px; }
+.years { display: flex; align-items: flex-end; gap: 22px; height: 214px; margin-top: 14px; }
+.years > div { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.years .col { width: 100%; max-width: 88px; border-radius: 6px 6px 0 0; background: #a9c9c1; }
+.years > div:last-child .col { background: var(--bar); }
+.part { margin-top: 11px; }
+.between { display: flex; justify-content: space-between; gap: 10px; }
+.track { height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; margin-top: 3px; }
+.fill { height: 100%; background: var(--bar); }
+.growth { background: #dcefe8; } .growth h2 { color: #0a4d42; }
+.risks { background: #fbe9dc; } .risks h2 { color: #7c3208; }
+.point { margin-top: 12px; }
+
+/* Upload */
+#uploadForm, .upload { display: flex; flex-direction: column; gap: 14px; }
+.drop { border: 1.5px dashed #4f8f82; border-radius: 12px; background: #f3f8f6; padding: 20px 14px; text-align: center; cursor: pointer; overflow-wrap: anywhere; }
+.drop.over { background: #dcefe8; }
+.drop:focus-within { outline: 3px solid #58b8a6; outline-offset: 2px; }
+.hide { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.fields { display: grid; grid-template-columns: 2fr 1fr; gap: 10px; }
+.field { width: 100%; height: 46px; padding: 0 14px; border: 1px solid #78928b; border-radius: 10px; background: #fff; }
+.field::placeholder { color: #546762; }
+.primary { height: 46px; padding: 0 18px; border: 0; border-radius: 10px; background: var(--green); color: #fff; font-weight: 700; }
+.primary:disabled { background: #6d8780; cursor: default; }
+.error { color: #a3260f; font-weight: 600; }
+
+/* Chat */
+.chat { flex: 1; display: flex; flex-direction: column; gap: 16px; }
+.messages { flex: 1; min-height: 130px; max-height: 420px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
+.msg { max-width: 92%; padding: 11px 15px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.me { align-self: flex-end; background: var(--dark); color: #fff; border-radius: 14px 14px 4px 14px; }
+.ai { align-self: flex-start; background: #eef3f1; border-radius: 14px 14px 14px 4px; }
+.ideas { display: flex; flex-wrap: wrap; gap: 8px; }
+.ideas button { min-height: 44px; padding: 0 14px; border: 1px solid #9db5ae; border-radius: 22px; background: #fff; font-size: 14px; }
+.ask { display: flex; gap: 8px; }
+.ask .field { flex: 1; min-width: 0; }
+@media (max-width: 600px) { .wrap { padding-left: 16px; padding-right: 16px; } h1 { font-size: 36px; } }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="nav"><div class="logo">FinSight</div><div class="tabs" id="tabs"></div></div>
+  <div class="hero">
+    <div><h1 id="name"></h1><p class="light" id="period"></p></div>
+    <div class="top-kpis" id="topKpis"></div>
+  </div>
+</div></header>
+
+<div class="wrap layout">
+  <main class="main">
+    <section class="card" id="noData" hidden>
+      <h2>Key numbers are not ready yet</h2>
+      <p class="soft">This report is saved, so you can already ask questions about it.</p>
+    </section>
+    <div class="main" id="details">
+      <section class="card grid">
+        <div><h2>Revenue over three years</h2><div class="years" id="years"></div></div>
+        <div><h2>Where 2024 sales came from</h2><div id="parts"></div></div>
+      </section>
+      <section class="card grid kpis" id="kpis"></section>
+      <div class="pair">
+        <section class="card growth"><h2>Growth drivers</h2><div id="growth"></div></section>
+        <section class="card risks"><h2>Risks</h2><div id="risks"></div></section>
+      </div>
+    </div>
+  </main>
+
+  <aside class="side">
+    <section class="card upload">
+      <h2>Add a company</h2>
+      <form id="uploadForm">
+        <label class="drop" id="drop">
+          <input class="hide" type="file" id="file" accept="application/pdf,.pdf">
+          <strong id="fileName">Drop its annual report</strong><br><span class="soft" id="fileHint">PDF, or click to browse</span>
+        </label>
+        <div class="fields">
+          <div><label class="small soft" for="company">Company</label><input class="field" id="company" placeholder="Nvidia" required pattern="[A-Za-z]{2,30}" title="One word, letters only"></div>
+          <div><label class="small soft" for="year">Year</label><input class="field" id="year" value="2024" required pattern="20[0-9][0-9]" title="For example 2024"></div>
+        </div>
+        <button class="primary" id="uploadButton">Read this report</button>
+      </form>
+      <div id="progress" role="status" hidden>
+        <div class="between"><strong id="progressName"></strong><span class="num" id="progressPercent"></span></div>
+        <div class="track"><div class="fill" id="progressBar"></div></div>
+        <p class="small soft" id="progressStep"></p>
+      </div>
+      <p class="error" id="uploadError" role="alert" hidden></p>
+    </section>
+
+    <section class="card chat">
+      <h2 id="chatTitle"></h2>
+      <div class="messages" id="messages" aria-live="polite"></div>
+      <div class="ideas" id="ideas">
+        <button type="button">What was the net income in 2024?</button>
+        <button type="button">What was the total revenue in 2024?</button>
+      </div>
+      <form class="ask" id="askForm">
+        <label class="hide" for="question">Your question</label>
+        <input class="field" id="question" placeholder="Type a question" autocomplete="off">
+        <button class="primary" id="askButton">Ask</button>
+      </form>
+    </section>
+  </aside>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const billions = (value) => "$" + (value / 1000).toFixed(1) + "B";
+let companies = {};
+let current = "";
+
+// Ek chhota HTML element banao
+function make(tag, className, text) {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  if (text !== undefined) element.textContent = text;
+  return element;
+}
+
+function pair(name, value) {
+  const box = make("div");
+  box.append(make("div", "label", name), make("div", "num", value));
+  return box;
+}
+
+// ---------- Company ka page ----------
+async function loadCompanies(open) {
+  companies = await (await fetch("/api/companies")).json();
+  const names = Object.keys(companies);
+  showCompany(names.includes(open) ? open : names[0]);
+}
+
+function showCompany(name) {
+  if (name !== current) $("messages").replaceChildren();
+  current = name;
+  const data = companies[name];
+
+  $("tabs").replaceChildren(...Object.keys(companies).map((other) => {
+    const button = make("button", "", other);
+    button.setAttribute("aria-pressed", other === name);
+    button.onclick = () => showCompany(other);
+    return button;
+  }));
+  $("name").textContent = name || "No reports yet";
+  $("chatTitle").textContent = name ? "Ask about " + name : "Ask the reports";
+  $("period").textContent = data ? data.period : "";
+  $("noData").hidden = Boolean(data) || !name;
+  $("details").hidden = !data;
+  $("topKpis").replaceChildren();
+  if (!data) return;
+
+  const { Revenue: revenue, "Net income": profit, ...others } = data.kpis;
+  $("topKpis").append(
+    pair("Revenue", billions(revenue)),
+    pair("Net income", billions(profit)),
+    pair("Profit kept per $100 of sales", "$" + Math.round(profit / revenue * 100))
+  );
+  $("kpis").replaceChildren(...Object.entries(others).map(([key, value]) => pair(key, billions(value))));
+
+  const history = Object.entries(data.revenue_history);
+  const highest = Math.max(...history.map(([, value]) => value));
+  $("years").replaceChildren(...history.map(([year, value]) => {
+    const box = make("div");
+    const column = make("div", "col");
+    column.style.height = value / highest * 150 + "px";
+    box.append(make("div", "num", billions(value)), column, make("div", "soft", year));
+    return box;
+  }));
+
+  const parts = Object.entries(data.sales_by_part);
+  const biggest = Math.max(...parts.map(([, value]) => value));
+  $("parts").replaceChildren(...parts.map(([part, value]) => {
+    const box = make("div", "part");
+    const row = make("div", "between");
+    const track = make("div", "track");
+    const fill = make("div", "fill");
+    fill.style.width = value / biggest * 100 + "%";
+    track.append(fill);
+    row.append(make("span", "", part), make("span", "num", billions(value)));
+    box.append(row, track);
+    return box;
+  }));
+
+  for (const key of ["growth", "risks"]) {
+    $(key).replaceChildren(...data[key].map(([text, page]) => {
+      const box = make("div", "point", text);
+      box.append(make("div", "small soft", "Page " + page));
+      return box;
+    }));
+  }
+}
+
+// ---------- Chat ----------
+async function send(question) {
+  const messages = $("messages");
+  const waiting = make("div", "msg ai", "Reading the report...");
+  messages.append(make("div", "msg me", question), waiting);
+  messages.scrollTop = messages.scrollHeight;
+  $("askButton").disabled = true;
+  try {
+    const response = await fetch("/api/ask", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question, company: current }),
+    });
+    const result = await response.json();
+    waiting.textContent = response.ok ? result.answer : result.detail;
+  } catch {
+    waiting.textContent = "Could not reach the server. Is server.py running?";
+  }
+  $("askButton").disabled = false;
+  messages.scrollTop = messages.scrollHeight;
+}
+
+$("askForm").onsubmit = (event) => {
+  event.preventDefault();
+  const question = $("question").value.trim();
+  if (!question || $("askButton").disabled) return;
+  $("question").value = "";
+  send(question);
+};
+for (const button of $("ideas").children) {
+  button.onclick = () => { if (!$("askButton").disabled) send(button.textContent); };
+}
+
+// ---------- Upload ----------
+let chosen = null;
+
+function chooseFile(file) {
+  if (!file) return;
+  chosen = file;
+  $("fileName").textContent = file.name;
+  $("fileHint").textContent = "Click to choose another file";
+}
+
+function showError(text) {
+  $("uploadError").textContent = text;
+  $("uploadError").hidden = !text;
+}
+
+$("file").onchange = () => chooseFile($("file").files[0]);
+$("drop").ondragover = (event) => { event.preventDefault(); $("drop").classList.add("over"); };
+$("drop").ondragleave = () => $("drop").classList.remove("over");
+$("drop").ondrop = (event) => {
+  event.preventDefault();
+  $("drop").classList.remove("over");
+  chooseFile(event.dataTransfer.files[0]);
+};
+
+$("uploadForm").onsubmit = async (event) => {
+  event.preventDefault();
+  showError("");
+  if (!chosen) return showError("Choose a PDF first.");
+  const form = new FormData();
+  form.append("company", $("company").value.trim());
+  form.append("year", $("year").value.trim());
+  form.append("file", chosen);
+  $("uploadButton").disabled = true;
+  try {
+    const response = await fetch("/api/upload", { method: "POST", body: form });
+    if (response.ok) return watchProgress();
+    const result = await response.json();
+    showError(typeof result.detail === "string" ? result.detail : "Please check the form.");
+  } catch {
+    showError("Could not reach the server. Is server.py running?");
+  }
+  $("uploadButton").disabled = false;
+};
+
+// Har second server se poocho: kitna hua?
+async function watchProgress() {
+  $("uploadButton").disabled = true;
+  $("progress").hidden = false;
+  let state;
+  do {
+    await new Promise((done) => setTimeout(done, 1000));
+    try { state = await (await fetch("/api/status")).json(); } catch { continue; }
+    $("progressName").textContent = state.company;
+    $("progressPercent").textContent = state.percent + "%";
+    $("progressBar").style.width = state.percent + "%";
+    $("progressStep").textContent = state.step;
+  } while (!state || state.running);
+
+  $("uploadButton").disabled = false;
+  if (state.error) {
+    $("progress").hidden = true;
+    return showError(state.error);
+  }
+  loadCompanies(state.company);
+}
+
+loadCompanies();
+fetch("/api/status").then((r) => r.json()).then((state) => { if (state.running) watchProgress(); });
+</script>
+</body>
+</html>

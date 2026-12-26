@@ -2,4 +2,6 @@ ollama
 pymupdf
 qdrant-client
 fastembed
-streamlit
+fastapi
+uvicorn
+python-multipart

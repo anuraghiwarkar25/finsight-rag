@@ -1,0 +1,35 @@
+{
+  "Apple": {
+    "period": "Annual report 2024, year ended September 28",
+    "checked": true,
+    "currency": "$",
+    "unit": "million",
+    "kpis": {"Revenue": 391035, "Net income": 93736, "Operating income": 123216, "Operating cash flow": 118254, "Total assets": 364980, "Total liabilities": 308030},
+    "revenue_history": {"2022": 394328, "2023": 383285, "2024": 391035},
+    "sales_by_part": {"iPhone": 201183, "Services": 96169, "Wearables and home": 37005, "Mac": 29984, "iPad": 26694},
+    "growth": [["Services sales grew 13% to $96.2 billion", 10], ["Mac sales rose 2%, led by laptops", 10], ["Europe sales rose 7%", 9]],
+    "risks": [["Greater China sales fell 8%", 9], ["$15.8 billion tax payment owed to Ireland", 13], ["Exposed to interest and exchange rates", 14]]
+  },
+  "Microsoft": {
+    "period": "Annual report 2024, year ended June 30",
+    "checked": true,
+    "currency": "$",
+    "unit": "million",
+    "kpis": {"Revenue": 245122, "Net income": 88136, "Operating income": 109433, "Operating cash flow": 118548, "Total assets": 512163, "Total liabilities": 243686},
+    "revenue_history": {"2022": 198270, "2023": 211915, "2024": 245122},
+    "sales_by_part": {"Intelligent Cloud": 105362, "Productivity and business": 77728, "Personal computing": 62032},
+    "growth": [["Intelligent Cloud revenue grew 20%", 12], ["Operating income rose 24%", 12]],
+    "risks": [["Operating expenses rose 7%", 12], ["Microsoft Cloud gross margin slipped to 71%", 12]]
+  },
+  "Tesla": {
+    "period": "Annual report 2024, year ended December 31",
+    "checked": true,
+    "currency": "$",
+    "unit": "million",
+    "kpis": {"Revenue": 97690, "Net income": 7153, "Operating income": 7076, "Operating cash flow": 14923, "Total assets": 122070, "Total liabilities": 48390},
+    "revenue_history": {"2022": 81462, "2023": 96773, "2024": 97690},
+    "sales_by_part": {"Automotive": 77070, "Services and other": 10534, "Energy": 10086},
+    "growth": [["Energy revenue grew 67% to $10.1 billion", 10], ["Services revenue grew 27% to $10.5 billion", 10]],
+    "risks": [["Automotive sales fell 8%", 10], ["Net income fell 52% to $7.2 billion", 10]]
+  }
+}
