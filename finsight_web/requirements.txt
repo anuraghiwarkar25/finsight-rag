@@ -1,7 +1,0 @@
-ollama
-pymupdf
-qdrant-client
-fastembed
-fastapi
-uvicorn
-python-multipart
